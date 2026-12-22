@@ -120,6 +120,22 @@ var Memotest = window.Memotest || {};
       }
     },
 
+    /* Lista de [concepto, valor] del cálculo del puntaje. */
+    mostrarDetalle: function (lista, filas) {
+      var i, item, concepto, valor;
+      lista.innerHTML = '';
+      for (i = 0; i < filas.length; i++) {
+        item = crearElemento('li');
+        concepto = crearElemento('span');
+        valor = crearElemento('span');
+        concepto.textContent = filas[i][0];
+        valor.textContent = filas[i][1];
+        item.appendChild(concepto);
+        item.appendChild(valor);
+        lista.appendChild(item);
+      }
+    },
+
     mostrarVictoria: function (datos) {
       porId('resumen-jugador').textContent = datos.jugador;
       porId('resumen-nivel').textContent = datos.nivel;
@@ -127,6 +143,7 @@ var Memotest = window.Memotest || {};
       porId('resumen-movimientos').textContent = String(datos.movimientos);
       porId('resumen-errores').textContent = String(datos.errores);
       porId('resumen-puntaje').textContent = String(datos.puntaje);
+      this.mostrarDetalle(porId('detalle-puntaje'), datos.detalle);
       porId('error-guardado').textContent = datos.errorGuardado;
       porId('modal-victoria').showModal();
     }

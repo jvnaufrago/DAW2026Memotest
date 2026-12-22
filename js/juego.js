@@ -7,6 +7,12 @@ var Memotest = window.Memotest || {};
   var DEMORA_ERROR_MS = 800;
   var DEMORA_VICTORIA_MS = 700; // Deja ver el giro de la última pareja antes del modal.
 
+  // Sistema de puntaje (la fórmula completa está explicada en el README).
+  var PUNTOS_PAR = 100;             // Por pareja, multiplicado por el multiplicador del nivel.
+  var BONUS_RACHA = 25;             // Por cada acierto seguido a partir del segundo.
+  var BONUS_POR_SEGUNDO = 5;        // Por cada segundo por debajo del tiempo objetivo.
+  var BONUS_POR_INTENTO = 20;       // Por cada movimiento por debajo de 2 x pares.
+
   var ahora = window.performance && window.performance.now
     ? function () { return window.performance.now(); }
     : function () { return Date.now(); };
@@ -19,6 +25,12 @@ var Memotest = window.Memotest || {};
     tableroBloqueado: false,
     movimientos: 0,
     paresEncontrados: 0,
+    racha: 0,            // Aciertos seguidos.
+    erroresSeguidos: 0,
+    puntosPares: 0,
+    bonusRacha: 0,
+    penalizaciones: 0,
+    terminada: false,
     totalPares: 0,
     segundos: 0,
     inicio: 0,
@@ -44,12 +56,46 @@ var Memotest = window.Memotest || {};
     return estado.movimientos - estado.paresEncontrados;
   }
 
-  // Solo restan los pares que no coinciden: acertar no descuenta puntos.
-  function calcularPuntaje() {
+  function registrarAcierto() {
     var nivel = M.datos.obtenerNivel(estado.nivel);
-    var base = 1000 * nivel.multiplicador;
-    var penalizacion = (calcularErrores() * nivel.penalizacion) + (estado.segundos * 2);
-    return Math.max(100, Math.round(base - penalizacion));
+    estado.racha++;
+    estado.erroresSeguidos = 0;
+    estado.puntosPares += PUNTOS_PAR * nivel.multiplicador;
+    estado.bonusRacha += BONUS_RACHA * (estado.racha - 1);
+  }
+
+  // Solo restan los pares que no coinciden, y cada error seguido resta más.
+  function registrarError() {
+    estado.racha = 0;
+    estado.erroresSeguidos++;
+    estado.penalizaciones += M.datos.obtenerNivel(estado.nivel).penalizacion * estado.erroresSeguidos;
+  }
+
+  // Bonus que se suman solo al terminar la partida.
+  function calcularBonusFinales() {
+    var nivel = M.datos.obtenerNivel(estado.nivel);
+    if (!estado.terminada) return { tiempo: 0, intentos: 0 };
+    return {
+      tiempo: Math.max(0, nivel.tiempoObjetivo - estado.segundos) * BONUS_POR_SEGUNDO,
+      intentos: Math.max(0, 2 * estado.totalPares - estado.movimientos) * BONUS_POR_INTENTO
+    };
+  }
+
+  function calcularPuntaje() {
+    var bonus = calcularBonusFinales();
+    var total = estado.puntosPares + estado.bonusRacha - estado.penalizaciones + bonus.tiempo + bonus.intentos;
+    return Math.max(0, Math.round(total));
+  }
+
+  function detallePuntaje() {
+    var bonus = calcularBonusFinales();
+    return [
+      ['Parejas encontradas', '+' + Math.round(estado.puntosPares)],
+      ['Bonus por rachas', '+' + estado.bonusRacha],
+      ['Penalización por errores', '-' + estado.penalizaciones],
+      ['Bonus por velocidad', '+' + bonus.tiempo],
+      ['Bonus por pocos intentos', '+' + bonus.intentos]
+    ];
   }
 
   function refrescarHUD() {
@@ -91,6 +137,7 @@ var Memotest = window.Memotest || {};
     medirTiempo();
     detenerCronometro();
     estado.juegoActivo = false;
+    estado.terminada = true;
     refrescarHUD();
 
     guardado = M.almacenamiento.guardarPuntaje({
@@ -111,6 +158,7 @@ var Memotest = window.Memotest || {};
         movimientos: estado.movimientos,
         errores: calcularErrores(),
         puntaje: calcularPuntaje(),
+        detalle: detallePuntaje(),
         errorGuardado: guardado ? '' : 'Tu puntaje no se pudo guardar en el ranking de este navegador.'
       });
     }, DEMORA_VICTORIA_MS);
@@ -139,6 +187,7 @@ var Memotest = window.Memotest || {};
       M.ui.marcarEncontrada(primera.elemento, carta);
       M.ui.marcarEncontrada(elemento, carta);
       estado.paresEncontrados++;
+      registrarAcierto();
       refrescarHUD();
       if (estado.paresEncontrados === estado.totalPares) {
         M.sonidos.reproducir('victoria');
@@ -150,6 +199,7 @@ var Memotest = window.Memotest || {};
     }
 
     M.sonidos.reproducir('error');
+    registrarError();
     refrescarHUD();
     estado.tableroBloqueado = true;
     M.ui.marcarError(primera.elemento);
@@ -175,6 +225,12 @@ var Memotest = window.Memotest || {};
     estado.tableroBloqueado = false;
     estado.movimientos = 0;
     estado.paresEncontrados = 0;
+    estado.racha = 0;
+    estado.erroresSeguidos = 0;
+    estado.puntosPares = 0;
+    estado.bonusRacha = 0;
+    estado.penalizaciones = 0;
+    estado.terminada = false;
     estado.totalPares = cartasUnicas.length;
     estado.segundos = 0;
     estado.juegoActivo = true;

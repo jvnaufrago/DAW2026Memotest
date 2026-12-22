@@ -45,17 +45,45 @@ Cada archivo JS agrega su parte al objeto global `Memotest` dentro de una funci�
 - **Turnos:** mientras se evalúa un par erróneo, el tablero se bloquea para que no pueda girarse una tercera carta.
 - **Estadísticas:** movimientos, errores (pares que no coinciden), parejas encontradas, tiempo y puntaje.
 - **Cronómetro:** arranca con la primera carta y mide contra el reloj del navegador, porque contar ticks de `setInterval` acumula atraso.
-- **Puntaje:** `1000 × multiplicador − penalización × errores − 2 × segundos`, con un mínimo de 100. Solo restan los pares que no coinciden: encontrar una pareja no descuenta.
-
-  | Nivel | Multiplicador | Penalización por error |
-  |---|---|---|
-  | Fácil | 1 | 10 |
-  | Medio | 1.5 | 25 |
-  | Difícil | 2 | 50 |
+- **Puntaje:** ver la sección «Sistema de puntaje».
 - **Sonidos:** hay cuatro efectos: al dar vuelta una carta, al encontrar un par, al errar y al ganar. Se sintetizaron para este proyecto, así que no tienen derechos de terceros. El botón «Sonido» los silencia y la preferencia queda guardada en `localStorage`.
 - **Modo claro / oscuro:** todos los colores están en variables CSS; el modo oscuro solo las redefine bajo `:root[data-tema="oscuro"]`. El botón del encabezado cambia el tema y la preferencia se guarda en `localStorage`. Sin preferencia guardada, se usa la del sistema operativo.
 - **Ranking:** se abre en un modal y se guarda en el `localStorage` del navegador, así que cada navegador tiene el suyo. Se puede filtrar por nivel y ordenar por puntaje, fecha, duración o nivel. «Borrar historial» pregunta antes con un cartel propio (no con `confirm()` del navegador).
 - **Seguridad:** el texto se inserta con `textContent`, nunca como HTML. El nombre solo acepta letras, números y espacios.
+
+## Sistema de puntaje
+
+El puntaje arranca en 0 y se calcula así:
+
+```
+puntaje = parejas + bonus por rachas − penalización por errores
+          + bonus por velocidad + bonus por pocos intentos      (mínimo 0)
+```
+
+| Concepto | Cuándo se aplica | Cálculo |
+|---|---|---|
+| Parejas | En cada acierto | `100 × multiplicador del nivel` |
+| Bonus por racha | En cada acierto seguido | `25 × (racha − 1)`: el 2.º acierto seguido suma 25, el 3.º 50, el 4.º 75… |
+| Penalización por error | En cada par que no coincide | `penalización del nivel × errores seguidos`: en fácil, el 1.er error resta 10, el 2.º seguido 20, el 3.º 30… Un acierto reinicia la cuenta. |
+| Bonus por velocidad | Al terminar | `5 × segundos por debajo del tiempo objetivo` (0 si se pasa) |
+| Bonus por pocos intentos | Al terminar | `20 × movimientos por debajo de 2 × pares` (0 si se pasa) |
+
+| Nivel | Multiplicador | Penalización | Tiempo objetivo |
+|---|---|---|---|
+| Fácil | 1 | 10 | 60 s |
+| Medio | 1.5 | 25 | 90 s |
+| Difícil | 2 | 50 | 180 s |
+
+Acertar nunca resta puntos. Los valores de cada nivel están en `NIVELES` (`js/datos.js`) y las constantes del cálculo al principio de `js/juego.js`. El cartel final muestra el detalle en «Cómo se calculó el puntaje».
+
+**Ejemplo (fácil):** acierto, acierto, error, error, acierto, error y luego 5 aciertos seguidos, en 3 segundos y 11 movimientos:
+
+- Parejas: 8 × 100 = 800
+- Rachas: 25 (2.º acierto) + 0 + 25 + 50 + 75 + 100 (los 5 finales) = 275
+- Errores: 10 + 20 (seguidos) + 10 = 40
+- Velocidad: (60 − 3) × 5 = 285
+- Intentos: (16 − 11) × 20 = 100
+- **Total: 800 + 275 − 40 + 285 + 100 = 1420**
 
 ## Casos de prueba
 

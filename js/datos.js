@@ -26,10 +26,12 @@ var Memotest = window.Memotest || {};
   ];
 
   var NIVELES = {
-    // penalizacion: puntos que se restan por cada par que no coincide.
-    facil: { nombre: 'Fácil', pares: 8, multiplicador: 1.0, penalizacion: 10 },     // 4 x 4 = 16 cartas
-    medio: { nombre: 'Medio', pares: 10, multiplicador: 1.5, penalizacion: 25 },    // 5 x 4 = 20 cartas
-    dificil: { nombre: 'Difícil', pares: 18, multiplicador: 2.0, penalizacion: 50 } // 6 x 6 = 36 cartas
+    // multiplicador: multiplica los puntos de cada pareja encontrada.
+    // penalizacion: puntos que resta un error; crece con los errores seguidos.
+    // tiempoObjetivo: segundos por debajo de los cuales hay bonus de velocidad.
+    facil: { nombre: 'Fácil', pares: 8, multiplicador: 1.0, penalizacion: 10, tiempoObjetivo: 60 },     // 4 x 4
+    medio: { nombre: 'Medio', pares: 10, multiplicador: 1.5, penalizacion: 25, tiempoObjetivo: 90 },    // 5 x 4
+    dificil: { nombre: 'Difícil', pares: 18, multiplicador: 2.0, penalizacion: 50, tiempoObjetivo: 180 } // 6 x 6
   };
 
   M.datos = {
