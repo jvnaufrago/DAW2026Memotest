@@ -13,16 +13,14 @@ Abrir `index.html` con doble clic. Funciona en cualquier navegador actual (Chrom
 
 ## Páginas
 
-- **Juego** (`index.html`): formulario de inicio, tablero, estadísticas de la partida y resumen final.
-- **Ranking** (`ranking.html`): mejores puntajes, con filtro por nivel.
+- **Juego** (`index.html`): formulario de inicio, tablero, estadísticas de la partida, resumen final y ranking (en un modal que se abre con el botón «Ver Ranking» o desde el menú).
 - **Contacto** (`contacto.html`): formulario validado que abre el programa de correo con el mensaje listo para enviar.
 
 ## Estructura
 
 | Archivo | Contenido |
 |---|---|
-| `index.html` | Tablero de juego |
-| `ranking.html` | Tabla de mejores puntajes |
+| `index.html` | Tablero de juego y modales de victoria, ranking y confirmación |
 | `contacto.html` | Formulario de contacto |
 | `css/variables.css` | Variables de color (modo claro y oscuro), tipografía y estilos base |
 | `css/estilos.css` | Encabezado, formulario, HUD, modal y ranking |
@@ -34,7 +32,7 @@ Abrir `index.html` con doble clic. Funciona en cualquier navegador actual (Chrom
 | `js/tema.js` | Modo claro / oscuro |
 | `js/sonidos.js` | Efectos de sonido y botón para silenciar |
 | `js/juego.js` | Motor del juego |
-| `js/ranking.js` | Página de ranking |
+| `js/ranking.js` | Modal de ranking: filtro, orden y borrado del historial |
 | `js/contacto.js` | Validación y envío del formulario de contacto |
 | `img/` | Ilustraciones SVG de las cartas y del dorso |
 | `sonidos/` | Efectos de sonido en WAV |
@@ -56,7 +54,7 @@ Cada archivo JS agrega su parte al objeto global `Memotest` dentro de una funci�
   | Difícil | 2 | 50 |
 - **Sonidos:** hay cuatro efectos: al dar vuelta una carta, al encontrar un par, al errar y al ganar. Se sintetizaron para este proyecto, así que no tienen derechos de terceros. El botón «Sonido» los silencia y la preferencia queda guardada en `localStorage`.
 - **Modo claro / oscuro:** todos los colores están en variables CSS; el modo oscuro solo las redefine bajo `:root[data-tema="oscuro"]`. El botón del encabezado cambia el tema y la preferencia se guarda en `localStorage`. Sin preferencia guardada, se usa la del sistema operativo.
-- **Ranking:** se guarda en el `localStorage` del navegador, así que cada navegador tiene el suyo. Se ordena por puntaje y, a igual puntaje, por menor tiempo.
+- **Ranking:** se abre en un modal y se guarda en el `localStorage` del navegador, así que cada navegador tiene el suyo. Se puede filtrar por nivel y ordenar por puntaje, fecha, duración o nivel. «Borrar historial» pregunta antes con un cartel propio (no con `confirm()` del navegador).
 - **Seguridad:** el texto se inserta con `textContent`, nunca como HTML. El nombre solo acepta letras, números y espacios.
 
 ## Casos de prueba

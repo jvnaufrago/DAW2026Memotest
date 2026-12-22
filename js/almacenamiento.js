@@ -34,6 +34,25 @@ var Memotest = window.Memotest || {};
       typeof p.tiempoSegundos === 'number' && typeof p.fecha === 'string';
   }
 
+  // Posición de cada nivel al ordenar por nivel: el más difícil primero.
+  var ORDEN_NIVEL = { dificil: 0, medio: 1, facil: 2 };
+
+  // Criterios de orden del ranking. Ante empate, desempata el puntaje.
+  var COMPARADORES = {
+    puntaje: function (a, b) {
+      return (b.puntos - a.puntos) || (a.tiempoSegundos - b.tiempoSegundos);
+    },
+    fecha: function (a, b) {
+      return a.fecha < b.fecha ? 1 : (a.fecha > b.fecha ? -1 : 0);
+    },
+    duracion: function (a, b) {
+      return (a.tiempoSegundos - b.tiempoSegundos) || (b.puntos - a.puntos);
+    },
+    nivel: function (a, b) {
+      return (ORDEN_NIVEL[a.nivel] - ORDEN_NIVEL[b.nivel]) || (b.puntos - a.puntos);
+    }
+  };
+
   function leerPartidas() {
     var texto = leer(CLAVE_RANKING);
     var datos;
@@ -83,6 +102,7 @@ var Memotest = window.Memotest || {};
         jugador: datos.jugador,
         nivel: datos.nivel,
         movimientos: datos.movimientos,
+        errores: datos.errores,
         tiempoSegundos: datos.tiempoSegundos,
         puntos: datos.puntos,
         fecha: new Date().toISOString()
@@ -90,18 +110,27 @@ var Memotest = window.Memotest || {};
       return escribir(CLAVE_RANKING, JSON.stringify(partidas));
     },
 
-    /* Mejores partidas: más puntos primero y, a igual puntaje, menos tiempo. */
-    obtenerRanking: function (nivel, top) {
+    /* Partidas filtradas por nivel ('' = todos) y ordenadas según el criterio
+       elegido: 'puntaje', 'fecha', 'duracion' o 'nivel'. */
+    obtenerRanking: function (nivel, orden, top) {
       var partidas = leerPartidas();
       if (nivel) {
         partidas = partidas.filter(function (p) {
           return p.nivel === nivel;
         });
       }
-      partidas.sort(function (a, b) {
-        return (b.puntos - a.puntos) || (a.tiempoSegundos - b.tiempoSegundos);
-      });
+      partidas.sort(COMPARADORES[orden] || COMPARADORES.puntaje);
       return partidas.slice(0, top || 20);
+    },
+
+    /* Borra todo el historial. Devuelve false si no se pudo. */
+    borrarRanking: function () {
+      try {
+        window.localStorage.removeItem(CLAVE_RANKING);
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
   };
 })(Memotest);

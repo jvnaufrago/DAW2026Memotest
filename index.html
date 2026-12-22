@@ -18,7 +18,7 @@
       <nav class="navegacion-principal" aria-label="Navegación general">
         <ul>
           <li><a href="index.html" aria-current="page">Juego</a></li>
-          <li><a href="ranking.html">Ranking</a></li>
+          <li><a href="#ranking" id="enlace-ranking">Ranking</a></li>
           <li><a href="contacto.html">Contacto</a></li>
         </ul>
       </nav>
@@ -47,7 +47,10 @@
           </select>
           <span class="mensaje-error" aria-hidden="true"></span>
         </div>
-        <button type="submit" id="btn-iniciar" class="boton-primario">Comenzar Partida</button>
+        <div class="acciones-formulario">
+          <button type="submit" id="btn-iniciar" class="boton-primario">Comenzar Partida</button>
+          <button type="button" id="btn-ranking" class="boton-secundario">Ver Ranking</button>
+        </div>
       </form>
     </section>
 
@@ -79,7 +82,71 @@
         <p class="mensaje-error" id="error-guardado" role="status"></p>
         <div class="modal-acciones">
           <button type="button" id="btn-reiniciar" class="boton-primario">Jugar Otra Vez</button>
-          <a href="ranking.html" class="boton-secundario">Ver Ranking General</a>
+          <button type="button" id="btn-ver-ranking" class="boton-secundario">Ver Ranking General</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="modal-ranking" class="modal-dialog modal-ranking" aria-labelledby="titulo-ranking">
+      <div class="modal-cuerpo">
+        <div class="modal-encabezado">
+          <h2 id="titulo-ranking">Mejores Puntajes</h2>
+          <button type="button" id="btn-cerrar-ranking" class="boton-cerrar" aria-label="Cerrar ranking">&times;</button>
+        </div>
+
+        <div class="controles-ranking">
+          <div class="filtros" role="group" aria-label="Filtrar por dificultad">
+            <ul>
+              <li><button type="button" data-nivel="" aria-pressed="true">Todos</button></li>
+              <li><button type="button" data-nivel="facil" aria-pressed="false">Fácil</button></li>
+              <li><button type="button" data-nivel="medio" aria-pressed="false">Medio</button></li>
+              <li><button type="button" data-nivel="dificil" aria-pressed="false">Difícil</button></li>
+            </ul>
+          </div>
+          <div class="campo-orden">
+            <label for="orden-ranking">Ordenar por:</label>
+            <select id="orden-ranking">
+              <option value="puntaje">Puntaje (mayor primero)</option>
+              <option value="fecha">Fecha (más reciente primero)</option>
+              <option value="duracion">Duración (más rápida primero)</option>
+              <option value="nivel">Nivel (difícil primero)</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="ranking-vacio" class="ranking-vacio" hidden>Todavía no hay partidas registradas en esta categoría.</p>
+
+        <div id="tabla-contenedor" class="tabla-contenedor" role="region" aria-labelledby="titulo-ranking" tabindex="0">
+          <table class="tabla-ranking">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Jugador</th>
+                <th scope="col">Nivel</th>
+                <th scope="col">Puntaje</th>
+                <th scope="col">Movimientos</th>
+                <th scope="col">Errores</th>
+                <th scope="col">Tiempo</th>
+                <th scope="col">Fecha</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-ranking"></tbody>
+          </table>
+        </div>
+
+        <div class="modal-acciones">
+          <button type="button" id="btn-borrar-ranking" class="boton-peligro">Borrar historial</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="modal-confirmar" class="modal-dialog modal-confirmar" aria-labelledby="titulo-confirmar" aria-describedby="texto-confirmar">
+      <div class="modal-cuerpo">
+        <h2 id="titulo-confirmar">¿Borrar el historial?</h2>
+        <p id="texto-confirmar">Se eliminan todas las partidas guardadas en este navegador. No se puede deshacer.</p>
+        <div class="modal-acciones">
+          <button type="button" id="btn-cancelar-borrado" class="boton-secundario">Cancelar</button>
+          <button type="button" id="btn-confirmar-borrado" class="boton-peligro">Sí, borrar todo</button>
         </div>
       </div>
     </dialog>
@@ -99,6 +166,7 @@
   <script src="js/validaciones.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/sonidos.js"></script>
+  <script src="js/ranking.js"></script>
   <script src="js/juego.js"></script>
 </body>
 </html>

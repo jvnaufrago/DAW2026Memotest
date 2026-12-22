@@ -97,6 +97,7 @@ var Memotest = window.Memotest || {};
       jugador: estado.jugador,
       nivel: estado.nivel,
       movimientos: estado.movimientos,
+      errores: calcularErrores(),
       tiempoSegundos: estado.segundos,
       puntos: calcularPuntaje()
     });
