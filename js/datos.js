@@ -5,7 +5,7 @@ var Memotest = window.Memotest || {};
   'use strict';
 
   var CARTAS = [
-    { id: 1, categoria: 'hardware', nombre: 'Microprocesador', imagen: 'img/cartas/cpu.svg', descripcion: 'Unidad central de procesamiento' },
+    { id: 1, categoria: 'hardware', nombre: 'Procesador', imagen: 'img/cartas/cpu.svg', descripcion: 'Unidad central de procesamiento' },
     { id: 2, categoria: 'hardware', nombre: 'Memoria RAM', imagen: 'img/cartas/ram.svg', descripcion: 'Memoria principal de acceso aleatorio' },
     { id: 3, categoria: 'hardware', nombre: 'Placa de Video', imagen: 'img/cartas/gpu.svg', descripcion: 'Unidad de procesamiento gráfico' },
     { id: 4, categoria: 'almacenamiento', nombre: 'Disco Sólido', imagen: 'img/cartas/ssd.svg', descripcion: 'Unidad de almacenamiento de estado sólido' },

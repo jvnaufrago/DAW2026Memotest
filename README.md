@@ -26,7 +26,7 @@ Abrir `index.html` con doble clic. Funciona en cualquier navegador actual (Chrom
 | `contacto.html` | Formulario de contacto |
 | `css/variables.css` | Variables de color, tipografía y estilos base |
 | `css/estilos.css` | Encabezado, formulario, HUD, modal y ranking |
-| `css/cartas.css` | Tablero con CSS Grid, giro 3D de las cartas y media queries |
+| `css/cartas.css` | Tablero con Flexbox, giro 3D de las cartas y media queries |
 | `js/datos.js` | Catálogo de cartas y configuración de niveles |
 | `js/almacenamiento.js` | Ranking y último jugador en `localStorage` |
 | `js/validaciones.js` | Validación del nombre del jugador |
@@ -55,7 +55,7 @@ Cada archivo JS agrega su parte al objeto global `Memotest` dentro de una funci�
 3. **Doble clic en una carta:** no suma movimientos ni cuenta como pareja.
 4. **Persistencia:** terminar una partida, cerrar el navegador, volver a abrirlo y verificar que siga en el ranking.
 5. **Contacto:** enviar el formulario vacío, con un correo sin `@` o con un mensaje de menos de 10 caracteres. Aparece el error junto a cada campo. Con los datos correctos, se abre el programa de correo.
-6. **Responsive:** el tablero difícil pasa de 6 a 4 columnas hasta 768px; fácil y medio pasan de 4 a 3 hasta 480px. No hay desborde horizontal.
+6. **Responsive:** el tablero usa Flexbox (sin Grid). Fácil se ve en 4 x 4, medio en 5 x 4 y difícil en 6 x 6; hasta 480px medio pasa a 4 x 5 y difícil oculta los nombres para que entren las 6 columnas. No hay desborde horizontal.
 
 ## Autor
 

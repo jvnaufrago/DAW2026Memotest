@@ -347,8 +347,11 @@ body {
   }
 
   .panel-hud {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    flex-wrap: wrap;
     margin-bottom: 1rem;
+  }
+
+  .hud-item {
+    flex: 1 1 40%;
   }
 }

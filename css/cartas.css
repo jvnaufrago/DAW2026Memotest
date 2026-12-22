@@ -1,33 +1,43 @@
+/* Tablero con Flexbox: las cartas se acomodan en filas con flex-wrap y
+   el ancho de cada una sale de la cantidad de columnas del nivel. */
 .tablero {
-  display: grid;
-  gap: 1rem;
-  /* Límite de ancho: sin él, en escritorio las cartas medirían casi 400px de alto. */
-  max-width: 600px;
+  --columnas: 4;
+  --hueco: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--hueco);
+  /* Límite de ancho: sin él, en escritorio las cartas serían enormes. */
+  max-width: 560px;
   margin: 0 auto 3rem;
 }
 
 .tablero.facil {
-  grid-template-columns: repeat(4, 1fr);
+  --columnas: 4;
 }
 
 .tablero.medio {
-  grid-template-columns: repeat(5, 1fr);
-  max-width: 720px;
+  --columnas: 5;
+  max-width: 640px;
 }
 
 .tablero.dificil {
-  grid-template-columns: repeat(6, 1fr);
-  max-width: 860px;
+  --columnas: 6;
+  --hueco: 0.75rem;
+  max-width: 640px;
 }
 
 .tablero-vacio {
-  grid-column: 1 / -1;
+  width: 100%;
   padding: 2rem 1rem;
   text-align: center;
   color: var(--color-texto-mutado);
 }
 
 .carta {
+  /* Ancho = (ancho del tablero - huecos entre columnas) / columnas.
+     El 0.1px absorbe el redondeo para que nunca salte una carta de fila. */
+  flex: 0 0 calc((100% - (var(--columnas) - 1) * var(--hueco)) / var(--columnas) - 0.1px);
   background: transparent;
   border: none;
   border-radius: var(--radio-md);
@@ -136,11 +146,15 @@
 
 @media (max-width: 480px) {
   .tablero {
-    gap: 0.5rem;
+    --hueco: 0.5rem;
   }
 
   .tablero.medio {
-    grid-template-columns: repeat(4, 1fr);
+    --columnas: 4;
+  }
+
+  .tablero.dificil {
+    --hueco: 0.25rem;
   }
 
   .carta-dorso,
@@ -148,8 +162,9 @@
     padding: 0.125rem;
   }
 
+  /* En 6 columnas no entra el texto: el nombre lo sigue dando el aria-label. */
   .tablero.dificil .carta-nombre {
-    font-size: 0.5625rem;
+    display: none;
   }
 
   .carta-frente img {
