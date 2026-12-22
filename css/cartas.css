@@ -11,7 +11,8 @@
 }
 
 .tablero.medio {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 720px;
 }
 
 .tablero.dificil {
@@ -133,21 +134,13 @@
   75% { transform: rotateY(180deg) translateX(6px); }
 }
 
-@media (max-width: 768px) {
-  .tablero.dificil {
-    grid-template-columns: repeat(4, 1fr);
-    max-width: 600px;
-  }
-}
-
 @media (max-width: 480px) {
   .tablero {
     gap: 0.5rem;
   }
 
-  .tablero.facil,
   .tablero.medio {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .carta-dorso,

@@ -16,13 +16,19 @@ var Memotest = window.Memotest || {};
     { id: 9, categoria: 'perifericos', nombre: 'Teclado Mecánico', imagen: 'img/cartas/teclado.svg', descripcion: 'Periférico de entrada de alta precisión' },
     { id: 10, categoria: 'perifericos', nombre: 'Mouse Óptico', imagen: 'img/cartas/mouse.svg', descripcion: 'Dispositivo de señalización y control' },
     { id: 11, categoria: 'pantallas', nombre: 'Monitor Gamer', imagen: 'img/cartas/monitor.svg', descripcion: 'Pantalla de alta tasa de refresco' },
-    { id: 12, categoria: 'refrigeracion', nombre: 'Water Cooler', imagen: 'img/cartas/cooler.svg', descripcion: 'Sistema de enfriamiento líquido' }
+    { id: 12, categoria: 'refrigeracion', nombre: 'Water Cooler', imagen: 'img/cartas/cooler.svg', descripcion: 'Sistema de enfriamiento líquido' },
+    { id: 13, categoria: 'perifericos', nombre: 'Auriculares', imagen: 'img/cartas/auriculares.svg', descripcion: 'Dispositivo de salida de audio' },
+    { id: 14, categoria: 'perifericos', nombre: 'Webcam', imagen: 'img/cartas/webcam.svg', descripcion: 'Cámara para videollamadas' },
+    { id: 15, categoria: 'perifericos', nombre: 'Impresora', imagen: 'img/cartas/impresora.svg', descripcion: 'Dispositivo de salida en papel' },
+    { id: 16, categoria: 'equipos', nombre: 'Notebook', imagen: 'img/cartas/notebook.svg', descripcion: 'Computadora portátil' },
+    { id: 17, categoria: 'almacenamiento', nombre: 'Pendrive', imagen: 'img/cartas/pendrive.svg', descripcion: 'Memoria USB extraíble' },
+    { id: 18, categoria: 'perifericos', nombre: 'Parlantes', imagen: 'img/cartas/parlantes.svg', descripcion: 'Dispositivo de salida de sonido' }
   ];
 
   var NIVELES = {
-    facil: { nombre: 'Fácil', pares: 6, multiplicador: 1.0 },
-    medio: { nombre: 'Medio', pares: 8, multiplicador: 1.5 },
-    dificil: { nombre: 'Difícil', pares: 12, multiplicador: 2.0 }
+    facil: { nombre: 'Fácil', pares: 8, multiplicador: 1.0 },     // 4 x 4 = 16 cartas
+    medio: { nombre: 'Medio', pares: 10, multiplicador: 1.5 },    // 5 x 4 = 20 cartas
+    dificil: { nombre: 'Difícil', pares: 18, multiplicador: 2.0 } // 6 x 6 = 36 cartas
   };
 
   M.datos = {
