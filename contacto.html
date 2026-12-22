@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto - Memotest DAW</title>
+  <link rel="icon" type="image/svg+xml" href="img/reverso.svg" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link rel="stylesheet" href="css/cartas.css" />
+</head>
+<body>
+  <header class="sitio-header">
+    <div class="contenedor header-contenido">
+      <h1 class="logo-titulo">Memotest <span>DAW</span></h1>
+      <nav class="navegacion-principal" aria-label="Navegación general">
+        <ul>
+          <li><a href="index.html">Juego</a></li>
+          <li><a href="ranking.html">Ranking</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="contenedor principal">
+    <section class="panel-contacto" aria-labelledby="titulo-contacto">
+      <h2 id="titulo-contacto">Contacto</h2>
+      <p>¿Encontraste un error o tenés una sugerencia? Escribinos.</p>
+
+      <form id="form-contacto" class="formulario-contacto" novalidate>
+        <div class="campo">
+          <label for="contacto-nombre">Nombre:</label>
+          <input type="text" id="contacto-nombre" name="nombre" required minlength="2" maxlength="50"
+                 autocomplete="name" aria-describedby="error-contacto-nombre" />
+          <span class="mensaje-error" id="error-contacto-nombre" aria-live="assertive"></span>
+        </div>
+        <div class="campo">
+          <label for="contacto-email">Correo electrónico:</label>
+          <input type="email" id="contacto-email" name="email" required maxlength="100"
+                 autocomplete="email" aria-describedby="error-contacto-email" />
+          <span class="mensaje-error" id="error-contacto-email" aria-live="assertive"></span>
+        </div>
+        <div class="campo">
+          <label for="contacto-mensaje">Mensaje:</label>
+          <textarea id="contacto-mensaje" name="mensaje" rows="6" required minlength="10" maxlength="500"
+                    aria-describedby="error-contacto-mensaje"></textarea>
+          <span class="mensaje-error" id="error-contacto-mensaje" aria-live="assertive"></span>
+        </div>
+        <button type="submit" class="boton-primario">Enviar</button>
+        <p id="contacto-estado" class="mensaje-exito" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="sitio-footer">
+    <div class="contenedor">
+      <p>&copy; 2026 - Desarrollo de Aplicaciones Web - UAI</p>
+    </div>
+  </footer>
+
+  <script src="js/contacto.js"></script>
+</body>
+</html>

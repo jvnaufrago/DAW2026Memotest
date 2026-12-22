@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tablero de Juego - Memotest DAW</title>
+  <link rel="icon" type="image/svg+xml" href="img/reverso.svg" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link rel="stylesheet" href="css/cartas.css" />
+</head>
+<body>
+  <header class="sitio-header">
+    <div class="contenedor header-contenido">
+      <h1 class="logo-titulo">Memotest <span>DAW</span></h1>
+      <nav class="navegacion-principal" aria-label="Navegación general">
+        <ul>
+          <li><a href="index.html" aria-current="page">Juego</a></li>
+          <li><a href="ranking.html">Ranking</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="contenedor principal">
+    <section class="panel-control" aria-label="Configuración de la Partida">
+      <form id="form-jugador" class="formulario-juego" novalidate>
+        <div class="campo">
+          <label for="nombre-jugador">Nombre del Jugador:</label>
+          <input type="text" id="nombre-jugador" name="nombreJugador" required minlength="2" maxlength="25"
+                 autocomplete="off" placeholder="Ej: DevMaster" aria-describedby="error-nombre" />
+          <span class="mensaje-error" id="error-nombre" aria-live="assertive"></span>
+        </div>
+        <div class="campo">
+          <label for="nivel-dificultad">Dificultad:</label>
+          <select id="nivel-dificultad" name="nivelDificultad">
+            <option value="facil">Fácil (6 pares - 12 cartas)</option>
+            <option value="medio" selected>Medio (8 pares - 16 cartas)</option>
+            <option value="dificil">Difícil (12 pares - 24 cartas)</option>
+          </select>
+          <span class="mensaje-error" aria-hidden="true"></span>
+        </div>
+        <button type="submit" id="btn-iniciar" class="boton-primario">Comenzar Partida</button>
+      </form>
+    </section>
+
+    <aside class="panel-hud" aria-label="Estadísticas de la partida en curso">
+      <div class="hud-item"><span class="etiqueta">Jugador:</span> <strong id="hud-jugador">--</strong></div>
+      <div class="hud-item"><span class="etiqueta">Movimientos:</span> <strong id="hud-movimientos">0</strong></div>
+      <div class="hud-item"><span class="etiqueta">Errores:</span> <strong id="hud-errores">0</strong></div>
+      <div class="hud-item" aria-live="polite"><span class="etiqueta">Pares:</span> <strong id="hud-pares">0 / 0</strong></div>
+      <div class="hud-item"><span class="etiqueta">Tiempo:</span> <strong id="hud-tiempo">00:00</strong></div>
+      <div class="hud-item"><span class="etiqueta">Score:</span> <strong id="hud-puntaje">0</strong></div>
+    </aside>
+
+    <section id="tablero" class="tablero medio" aria-label="Tablero de Memotest">
+      <p class="tablero-vacio">Ingresá tu nombre, elegí la dificultad y presioná «Comenzar Partida».</p>
+    </section>
+
+    <dialog id="modal-victoria" class="modal-dialog" aria-labelledby="titulo-victoria">
+      <div class="modal-cuerpo">
+        <h2 id="titulo-victoria">¡Excelente Partida!</h2>
+        <p>Has encontrado todas las parejas tecnológicas.</p>
+        <ul class="resumen-resultados">
+          <li><strong>Tiempo:</strong> <span id="resumen-tiempo">--:--</span></li>
+          <li><strong>Movimientos:</strong> <span id="resumen-movimientos">0</span></li>
+          <li><strong>Errores:</strong> <span id="resumen-errores">0</span></li>
+          <li><strong>Puntaje Final:</strong> <span id="resumen-puntaje">0</span></li>
+        </ul>
+        <p class="mensaje-error" id="error-guardado" role="status"></p>
+        <div class="modal-acciones">
+          <button type="button" id="btn-reiniciar" class="boton-primario">Jugar Otra Vez</button>
+          <a href="ranking.html" class="boton-secundario">Ver Ranking General</a>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="sitio-footer">
+    <div class="contenedor">
+      <p>&copy; 2026 - Desarrollo de Aplicaciones Web - UAI</p>
+    </div>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/almacenamiento.js"></script>
+  <script src="js/validaciones.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/juego.js"></script>
+</body>
+</html>

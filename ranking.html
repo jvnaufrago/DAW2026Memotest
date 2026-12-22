@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ranking - Memotest DAW</title>
+  <link rel="icon" type="image/svg+xml" href="img/reverso.svg" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link rel="stylesheet" href="css/cartas.css" />
+</head>
+<body>
+  <header class="sitio-header">
+    <div class="contenedor header-contenido">
+      <h1 class="logo-titulo">Memotest <span>DAW</span></h1>
+      <nav class="navegacion-principal" aria-label="Navegación general">
+        <ul>
+          <li><a href="index.html">Juego</a></li>
+          <li><a href="ranking.html" aria-current="page">Ranking</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="contenedor principal">
+    <section class="panel-ranking" aria-labelledby="titulo-ranking">
+      <h2 id="titulo-ranking">Mejores Puntajes</h2>
+
+      <div class="filtros" role="group" aria-label="Filtrar por dificultad">
+        <ul>
+          <li><button type="button" data-nivel="" aria-pressed="true">Todos</button></li>
+          <li><button type="button" data-nivel="facil" aria-pressed="false">Fácil</button></li>
+          <li><button type="button" data-nivel="medio" aria-pressed="false">Medio</button></li>
+          <li><button type="button" data-nivel="dificil" aria-pressed="false">Difícil</button></li>
+        </ul>
+      </div>
+
+      <p id="ranking-vacio" class="ranking-vacio" hidden>Todavía no hay partidas registradas en esta categoría.</p>
+
+      <div id="tabla-contenedor" class="tabla-contenedor" role="region" aria-labelledby="titulo-ranking" tabindex="0">
+        <table class="tabla-ranking">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Jugador</th>
+              <th scope="col">Nivel</th>
+              <th scope="col">Puntaje</th>
+              <th scope="col">Movimientos</th>
+              <th scope="col">Errores</th>
+              <th scope="col">Tiempo</th>
+              <th scope="col">Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-ranking"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-footer">
+    <div class="contenedor">
+      <p>&copy; 2026 - Desarrollo de Aplicaciones Web - UAI</p>
+    </div>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/almacenamiento.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ranking.js"></script>
+</body>
+</html>
