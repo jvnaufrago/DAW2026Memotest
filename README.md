@@ -26,7 +26,7 @@ Abrir `index.html` con doble clic. Funciona en cualquier navegador actual (Chrom
 | `css/estilos.css` | Encabezado, formulario, HUD, modal y ranking |
 | `css/cartas.css` | Tablero con Flexbox, giro 3D de las cartas y media queries |
 | `js/datos.js` | Catálogo de cartas y configuración de niveles |
-| `js/almacenamiento.js` | Ranking y último jugador en `localStorage` |
+| `js/almacenamiento.js` | Ranking, último jugador, tema y sonido en `localStorage` |
 | `js/validaciones.js` | Validación del nombre del jugador |
 | `js/ui.js` | Construcción y actualización del DOM |
 | `js/tema.js` | Modo claro / oscuro |
@@ -37,7 +37,33 @@ Abrir `index.html` con doble clic. Funciona en cualquier navegador actual (Chrom
 | `img/` | Ilustraciones SVG de las cartas y del dorso |
 | `sonidos/` | Efectos de sonido en WAV |
 
-Cada archivo JS agrega su parte al objeto global `Memotest` dentro de una función autoejecutable (IIFE), que es la forma de modularizar en ES5. Los scripts se cargan en orden al final del `<body>`.
+Cada archivo JS agrega su parte al objeto global `Memotest` dentro de una función autoejecutable (IIFE), que es la forma de modularizar en ES5. Los scripts se cargan en orden al final del `<body>`, salvo `almacenamiento.js` y `tema.js`, que van en el `<head>` para aplicar el tema antes de dibujar la página.
+
+## Niveles
+
+| Nivel | Tablero | Cartas | Pares |
+|---|---|---|---|
+| Fácil | 4 x 4 | 16 | 8 |
+| Medio | 5 x 4 | 20 | 10 |
+| Difícil | 6 x 6 | 36 | 18 |
+| Progresivo | Fácil, medio y difícil seguidos | 72 | 36 |
+
+Hay 18 ilustraciones distintas, una por cada par del nivel difícil.
+
+## Requisitos
+
+| Requisito | Dónde está |
+|---|---|
+| Niveles de 16, 20 y 36 cartas | `NIVELES` en `js/datos.js` |
+| Cartel final con jugador, nivel, tiempo, movimientos, errores y puntaje | Modal de victoria en `index.html` y `mostrarVictoria` en `js/ui.js` |
+| Nombre de 3 caracteres como mínimo | `minlength="3"` en `index.html` y `MIN_NOMBRE` en `js/validaciones.js` |
+| Tablero con Flexbox, sin Grid | `css/cartas.css` |
+| Penalización por error según el nivel | `registrarError` en `js/juego.js` |
+| Sonidos y botón para silenciar | `js/sonidos.js` y `sonidos/` |
+| Modo oscuro / claro con preferencia guardada | `css/variables.css` y `js/tema.js` |
+| Ranking en modal, 4 órdenes y borrado con confirmación propia | `js/ranking.js` y `js/almacenamiento.js` |
+| Puntaje avanzado (rachas, errores seguidos, velocidad, intentos) | `js/juego.js`, explicado en «Sistema de puntaje» |
+| Modo progresivo | `comenzarNuevoJuego` y `mostrarIntermedio` en `js/juego.js` |
 
 ## Cómo funciona
 
@@ -94,6 +120,11 @@ Acertar nunca resta puntos. Los valores de cada nivel están en `NIVELES` (`js/d
 4. **Persistencia:** terminar una partida, cerrar el navegador, volver a abrirlo y verificar que siga en el ranking.
 5. **Contacto:** enviar el formulario vacío, con un correo sin `@` o con un mensaje de menos de 10 caracteres. Aparece el error junto a cada campo. Con los datos correctos, se abre el programa de correo.
 6. **Responsive:** el tablero usa Flexbox (sin Grid). Fácil se ve en 4 x 4, medio en 5 x 4 y difícil en 6 x 6; hasta 480px medio pasa a 4 x 5 y difícil oculta los nombres para que entren las 6 columnas. No hay desborde horizontal.
+7. **Penalización:** encontrar una pareja nunca baja el puntaje. Un error resta 10 en fácil, 25 en medio y 50 en difícil, y dos errores seguidos restan el doble en el segundo.
+8. **Sonidos:** cada acción tiene su sonido. Con «Sonido: apagado» no suena nada, y la preferencia sigue después de recargar.
+9. **Modo oscuro:** cambiar el tema, pasar a la página de contacto y recargar. El tema elegido se mantiene.
+10. **Ranking:** abrir el modal, probar los 4 órdenes y el filtro por nivel. «Borrar historial» muestra el cartel de confirmación; «Cancelar» no borra nada.
+11. **Modo progresivo:** al ganar fácil aparece el mensaje entre niveles y a los 4 segundos empieza medio sin recargar. Al terminar difícil, el puntaje general es la suma de los tres niveles.
 
 ## Autor
 
