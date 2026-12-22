@@ -1,0 +1,340 @@
+/* ---------- Estructura general ---------- */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.principal {
+  flex: 1;
+}
+
+.sitio-header {
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  padding: 1rem 0;
+}
+
+.header-contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.logo-titulo {
+  font-size: 1.5rem;
+}
+
+.logo-titulo span {
+  color: var(--color-primario);
+}
+
+.navegacion-principal ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.navegacion-principal a {
+  text-decoration: none;
+  color: var(--color-texto);
+  font-weight: 600;
+  transition: color var(--transicion-base);
+}
+
+.navegacion-principal a[aria-current="page"] {
+  color: var(--color-primario);
+}
+
+.navegacion-principal a:hover {
+  color: var(--color-primario);
+}
+
+.sitio-footer {
+  border-top: 1px solid var(--color-borde);
+  padding: 1rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-texto-mutado);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+/* ---------- Formulario ---------- */
+.panel-control {
+  margin: 2rem 0 1rem;
+  background: var(--color-superficie);
+  padding: 1.5rem;
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.formulario-juego {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 200px;
+}
+
+.campo label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  font: inherit;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.mensaje-error {
+  color: var(--color-error);
+  font-size: 0.75rem;
+  min-height: 1.125rem;
+  margin-top: 0.25rem;
+}
+
+/* ---------- Botones ---------- */
+.boton-primario,
+.boton-secundario {
+  display: inline-block;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--color-primario);
+  border-radius: var(--radio-sm);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicion-base), color var(--transicion-base);
+}
+
+.boton-primario {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}
+
+.boton-primario:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.boton-primario:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.boton-secundario {
+  background-color: transparent;
+  color: var(--color-primario);
+}
+
+.boton-secundario:hover {
+  background-color: #eff6ff;
+}
+
+/* ---------- HUD ---------- */
+.panel-hud {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.75rem;
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 1rem;
+  border-radius: var(--radio-md);
+  margin-bottom: 2rem;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.hud-item .etiqueta {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.hud-item strong {
+  font-size: 1.25rem;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* ---------- Modal de victoria ---------- */
+.modal-dialog {
+  border: none;
+  border-radius: var(--radio-lg);
+  padding: 2rem;
+  margin: auto;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+  max-width: 480px;
+  width: 90%;
+}
+
+.modal-dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.resumen-resultados {
+  list-style: none;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.resumen-resultados li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.modal-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.modal-acciones > * {
+  flex: 1 1 180px;
+}
+
+/* ---------- Contacto ---------- */
+.formulario-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 600px;
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.formulario-contacto .boton-primario {
+  align-self: flex-start;
+}
+
+.mensaje-exito {
+  color: var(--color-exito);
+  font-weight: 600;
+  min-height: 1.5rem;
+}
+
+/* ---------- Ranking ---------- */
+.panel-ranking,
+.panel-contacto {
+  margin: 2rem 0;
+  background: var(--color-superficie);
+  padding: 1.5rem;
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.panel-ranking > * + *,
+.panel-contacto > * + * {
+  margin-top: 1rem;
+}
+
+.filtros ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.filtros button {
+  display: block;
+  font: inherit;
+  background-color: transparent;
+  cursor: pointer;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  color: var(--color-secundario);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.filtros button:hover {
+  border-color: var(--color-primario);
+  color: var(--color-primario);
+}
+
+.filtros button[aria-pressed="true"] {
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+  color: #ffffff;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+.tabla-ranking {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tabla-ranking th,
+.tabla-ranking td {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-ranking thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--color-texto-mutado);
+}
+
+.ranking-vacio {
+  color: var(--color-texto-mutado);
+}
+
+@media (max-width: 480px) {
+  .panel-control,
+  .panel-ranking,
+  .panel-contacto {
+    margin-top: 1rem;
+    padding: 1rem;
+  }
+
+  .formulario-juego .boton-primario,
+  .formulario-contacto .boton-primario {
+    width: 100%;
+  }
+
+  .panel-hud {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 1rem;
+  }
+}
