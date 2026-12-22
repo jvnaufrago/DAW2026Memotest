@@ -2,6 +2,11 @@
 
 Juego de memoria (Memotest) con temática de componentes tecnológicos. Está hecho solo con HTML5, CSS3 y JavaScript ES5: no usa servidor, frameworks ni librerías.
 
+## Ver online
+
+- **Jugar:** <https://jvnaufrago.github.io/DAW2026Memotest/>
+- **Repositorio:** <https://github.com/jvnaufrago/DAW2026Memotest>
+
 ## Cómo abrirlo
 
 Abrir `index.html` con doble clic. Funciona en cualquier navegador actual (Chrome, Edge, Firefox).
