@@ -1,0 +1,59 @@
+# Memotest DAW
+
+Juego de memoria (Memotest) con temática de componentes tecnológicos. Está hecho solo con HTML5, CSS3 y JavaScript ES5: no usa servidor, frameworks ni librerías.
+
+## Cómo abrirlo
+
+Abrir `index.html` con doble clic. Funciona en cualquier navegador actual (Chrome, Edge, Firefox).
+
+## Páginas
+
+- **Juego** (`index.html`): formulario de inicio, tablero, estadísticas de la partida y resumen final.
+- **Ranking** (`ranking.html`): mejores puntajes, con filtro por nivel.
+- **Contacto** (`contacto.html`): formulario validado que abre el programa de correo con el mensaje listo para enviar.
+
+## Estructura
+
+| Archivo | Contenido |
+|---|---|
+| `index.html` | Tablero de juego |
+| `ranking.html` | Tabla de mejores puntajes |
+| `contacto.html` | Formulario de contacto |
+| `css/variables.css` | Variables de color, tipografía y estilos base |
+| `css/estilos.css` | Encabezado, formulario, HUD, modal y ranking |
+| `css/cartas.css` | Tablero con CSS Grid, giro 3D de las cartas y media queries |
+| `js/datos.js` | Catálogo de cartas y configuración de niveles |
+| `js/almacenamiento.js` | Ranking y último jugador en `localStorage` |
+| `js/validaciones.js` | Validación del nombre del jugador |
+| `js/ui.js` | Construcción y actualización del DOM |
+| `js/juego.js` | Motor del juego |
+| `js/ranking.js` | Página de ranking |
+| `js/contacto.js` | Validación y envío del formulario de contacto |
+| `img/` | Ilustraciones SVG de las cartas y del dorso |
+
+Cada archivo JS agrega su parte al objeto global `Memotest` dentro de una función autoejecutable (IIFE), que es la forma de modularizar en ES5. Los scripts se cargan en orden al final del `<body>`.
+
+## Cómo funciona
+
+- **Mezcla:** las cartas se duplican y se mezclan con el algoritmo de Fisher-Yates.
+- **Turnos:** mientras se evalúa un par erróneo, el tablero se bloquea para que no pueda girarse una tercera carta.
+- **Estadísticas:** movimientos, errores (pares que no coinciden), parejas encontradas, tiempo y puntaje.
+- **Cronómetro:** arranca con la primera carta y mide contra el reloj del navegador, porque contar ticks de `setInterval` acumula atraso.
+- **Puntaje:** `1000 × multiplicador − 15 × movimientos − 2 × segundos`, con un mínimo de 100. El multiplicador es 1 en fácil, 1.5 en medio y 2 en difícil.
+- **Ranking:** se guarda en el `localStorage` del navegador, así que cada navegador tiene el suyo. Se ordena por puntaje y, a igual puntaje, por menor tiempo.
+- **Seguridad:** el texto se inserta con `textContent`, nunca como HTML. El nombre solo acepta letras, números y espacios.
+
+## Casos de prueba
+
+1. **Nombre inválido:** enviar el formulario vacío, con 1 carácter o con símbolos. Aparece el error junto al campo, sin `alert()`, y no empieza la partida.
+2. **Clics rápidos:** elegir 3 cartas seguidas (las dos primeras distintas). La tercera no gira.
+3. **Doble clic en una carta:** no suma movimientos ni cuenta como pareja.
+4. **Persistencia:** terminar una partida, cerrar el navegador, volver a abrirlo y verificar que siga en el ranking.
+5. **Contacto:** enviar el formulario vacío, con un correo sin `@` o con un mensaje de menos de 10 caracteres. Aparece el error junto a cada campo. Con los datos correctos, se abre el programa de correo.
+6. **Responsive:** el tablero difícil pasa de 6 a 4 columnas hasta 768px; fácil y medio pasan de 4 a 3 hasta 480px. No hay desborde horizontal.
+
+## Autor
+
+Gaston Pisana
+
+Universidad Abierta Interamericana (UAI) - Desarrollo de Aplicaciones Web
