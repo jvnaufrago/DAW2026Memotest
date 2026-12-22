@@ -121,6 +121,8 @@ var Memotest = window.Memotest || {};
     },
 
     mostrarVictoria: function (datos) {
+      porId('resumen-jugador').textContent = datos.jugador;
+      porId('resumen-nivel').textContent = datos.nivel;
       porId('resumen-tiempo').textContent = formatearTiempo(datos.segundos);
       porId('resumen-movimientos').textContent = String(datos.movimientos);
       porId('resumen-errores').textContent = String(datos.errores);

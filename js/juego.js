@@ -102,6 +102,8 @@ var Memotest = window.Memotest || {};
     setTimeout(function () {
       if (partida !== estado.partida) return; // Ya empezó otra partida.
       M.ui.mostrarVictoria({
+        jugador: estado.jugador,
+        nivel: M.datos.obtenerNivel(estado.nivel).nombre,
         segundos: estado.segundos,
         movimientos: estado.movimientos,
         errores: calcularErrores(),
