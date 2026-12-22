@@ -87,8 +87,8 @@
 }
 
 .carta-dorso {
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  border: 2px solid #334155;
+  background: linear-gradient(135deg, var(--color-dorso-inicio), var(--color-dorso-fin));
+  border: 2px solid var(--color-dorso-borde);
 }
 
 .carta:hover .carta-dorso {

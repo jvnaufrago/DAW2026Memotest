@@ -24,13 +24,14 @@ Abrir `index.html` con doble clic. Funciona en cualquier navegador actual (Chrom
 | `index.html` | Tablero de juego |
 | `ranking.html` | Tabla de mejores puntajes |
 | `contacto.html` | Formulario de contacto |
-| `css/variables.css` | Variables de color, tipografía y estilos base |
+| `css/variables.css` | Variables de color (modo claro y oscuro), tipografía y estilos base |
 | `css/estilos.css` | Encabezado, formulario, HUD, modal y ranking |
 | `css/cartas.css` | Tablero con Flexbox, giro 3D de las cartas y media queries |
 | `js/datos.js` | Catálogo de cartas y configuración de niveles |
 | `js/almacenamiento.js` | Ranking y último jugador en `localStorage` |
 | `js/validaciones.js` | Validación del nombre del jugador |
 | `js/ui.js` | Construcción y actualización del DOM |
+| `js/tema.js` | Modo claro / oscuro |
 | `js/sonidos.js` | Efectos de sonido y botón para silenciar |
 | `js/juego.js` | Motor del juego |
 | `js/ranking.js` | Página de ranking |
@@ -54,6 +55,7 @@ Cada archivo JS agrega su parte al objeto global `Memotest` dentro de una funci�
   | Medio | 1.5 | 25 |
   | Difícil | 2 | 50 |
 - **Sonidos:** hay cuatro efectos: al dar vuelta una carta, al encontrar un par, al errar y al ganar. Se sintetizaron para este proyecto, así que no tienen derechos de terceros. El botón «Sonido» los silencia y la preferencia queda guardada en `localStorage`.
+- **Modo claro / oscuro:** todos los colores están en variables CSS; el modo oscuro solo las redefine bajo `:root[data-tema="oscuro"]`. El botón del encabezado cambia el tema y la preferencia se guarda en `localStorage`. Sin preferencia guardada, se usa la del sistema operativo.
 - **Ranking:** se guarda en el `localStorage` del navegador, así que cada navegador tiene el suyo. Se ordena por puntaje y, a igual puntaje, por menor tiempo.
 - **Seguridad:** el texto se inserta con `textContent`, nunca como HTML. El nombre solo acepta letras, números y espacios.
 

@@ -166,7 +166,7 @@ body {
 
 .boton-primario {
   background-color: var(--color-primario);
-  color: #ffffff;
+  color: var(--color-texto-boton);
 }
 
 .boton-primario:hover {
@@ -184,7 +184,7 @@ body {
 }
 
 .boton-secundario:hover {
-  background-color: #eff6ff;
+  background-color: var(--color-hover-suave);
 }
 
 /* ---------- HUD ---------- */
@@ -192,8 +192,8 @@ body {
   display: flex;
   justify-content: space-around;
   gap: 0.75rem;
-  background-color: #0f172a;
-  color: #ffffff;
+  background-color: var(--color-hud-fondo);
+  color: var(--color-hud-valor);
   padding: 1rem;
   border-radius: var(--radio-md);
   margin-bottom: 2rem;
@@ -209,12 +209,12 @@ body {
 .hud-item .etiqueta {
   font-size: 0.75rem;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: var(--color-hud-etiqueta);
 }
 
 .hud-item strong {
   font-size: 1.25rem;
-  color: #f8fafc;
+  color: var(--color-hud-valor);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   text-align: center;
@@ -229,10 +229,12 @@ body {
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
   max-width: 480px;
   width: 90%;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
 }
 
 .modal-dialog::backdrop {
-  background-color: rgba(15, 23, 42, 0.75);
+  background-color: var(--color-fondo-modal);
   backdrop-filter: blur(4px);
 }
 
@@ -325,7 +327,7 @@ body {
 .filtros button[aria-pressed="true"] {
   background-color: var(--color-primario);
   border-color: var(--color-primario);
-  color: #ffffff;
+  color: var(--color-texto-boton);
 }
 
 .tabla-contenedor {
