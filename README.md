@@ -50,7 +50,7 @@ Cada archivo JS agrega su parte al objeto global `Memotest` dentro de una funci�
 
 ## Casos de prueba
 
-1. **Nombre inválido:** enviar el formulario vacío, con 1 carácter o con símbolos. Aparece el error junto al campo, sin `alert()`, y no empieza la partida.
+1. **Nombre inválido:** enviar el formulario vacío, con 2 caracteres o con símbolos. Aparece el error junto al campo, sin `alert()`, y no empieza la partida.
 2. **Clics rápidos:** elegir 3 cartas seguidas (las dos primeras distintas). La tercera no gira.
 3. **Doble clic en una carta:** no suma movimientos ni cuenta como pareja.
 4. **Persistencia:** terminar una partida, cerrar el navegador, volver a abrirlo y verificar que siga en el ranking.

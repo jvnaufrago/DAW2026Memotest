@@ -5,10 +5,13 @@ var Memotest = window.Memotest || {};
   'use strict';
 
   var REGEX_NOMBRE = /^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ ]+$/;
+  // Deben coincidir con minlength y maxlength del campo en index.html.
+  var MIN_NOMBRE = 3;
+  var MAX_NOMBRE = 25;
 
   function validarNombre(valor) {
-    if (valor.length < 2 || valor.length > 25) {
-      return 'El nombre debe contener entre 2 y 25 caracteres.';
+    if (valor.length < MIN_NOMBRE || valor.length > MAX_NOMBRE) {
+      return 'El nombre debe contener entre ' + MIN_NOMBRE + ' y ' + MAX_NOMBRE + ' caracteres.';
     }
     if (!REGEX_NOMBRE.test(valor)) {
       return 'El nombre contiene caracteres especiales inválidos.';
