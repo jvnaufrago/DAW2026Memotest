@@ -13,6 +13,10 @@ var Memotest = window.Memotest || {};
   var BONUS_POR_SEGUNDO = 5;        // Por cada segundo por debajo del tiempo objetivo.
   var BONUS_POR_INTENTO = 20;       // Por cada movimiento por debajo de 2 x pares.
 
+  // Modo progresivo: se juegan los tres niveles seguidos.
+  var NIVELES_PROGRESIVO = ['facil', 'medio', 'dificil'];
+  var SEGUNDOS_ENTRE_NIVELES = 4;
+
   var ahora = window.performance && window.performance.now
     ? function () { return window.performance.now(); }
     : function () { return Date.now(); };
@@ -36,7 +40,9 @@ var Memotest = window.Memotest || {};
     inicio: 0,
     intervalo: null,
     temporizador: null,
-    juegoActivo: false
+    juegoActivo: false,
+    // En modo progresivo: { indice, resultados, intervalo }. Si no, null.
+    progresivo: null
   };
 
   function mezclarFisherYates(array) {
@@ -98,15 +104,34 @@ var Memotest = window.Memotest || {};
     ];
   }
 
+  // Puntaje de los niveles ya superados en el modo progresivo.
+  function acumuladoAnterior() {
+    var total = 0;
+    var i;
+    if (!estado.progresivo) return 0;
+    for (i = 0; i < estado.progresivo.indice; i++) {
+      total += estado.progresivo.resultados[i].puntaje;
+    }
+    return total;
+  }
+
+  function textoNivel() {
+    var nombre = M.datos.obtenerNivel(estado.nivel).nombre;
+    if (!estado.progresivo) return nombre;
+    return nombre + ' (' + (estado.progresivo.indice + 1) + '/' + NIVELES_PROGRESIVO.length + ')';
+  }
+
   function refrescarHUD() {
     M.ui.actualizarHUD({
       jugador: estado.jugador,
+      nivel: textoNivel(),
       movimientos: estado.movimientos,
       errores: calcularErrores(),
       paresEncontrados: estado.paresEncontrados,
       totalPares: estado.totalPares,
       segundos: estado.segundos,
-      puntaje: calcularPuntaje()
+      // En el modo progresivo el puntaje se va acumulando entre niveles.
+      puntaje: acumuladoAnterior() + calcularPuntaje()
     });
   }
 
@@ -130,9 +155,74 @@ var Memotest = window.Memotest || {};
     estado.intervalo = null;
   }
 
+  function cancelarIntermedio() {
+    if (estado.progresivo) {
+      clearInterval(estado.progresivo.intervalo);
+      estado.progresivo.intervalo = null;
+    }
+    if (M.ui.porId('modal-nivel').open) M.ui.porId('modal-nivel').close();
+  }
+
+  function avanzarNivel() {
+    cancelarIntermedio();
+    estado.progresivo.indice++;
+    iniciarNivel(estado.jugador, NIVELES_PROGRESIVO[estado.progresivo.indice]);
+  }
+
+  // Mensaje entre nivel y nivel, con cuenta regresiva: el siguiente nivel
+  // arranca solo, sin recargar la página.
+  function mostrarIntermedio() {
+    var restantes = SEGUNDOS_ENTRE_NIVELES;
+    var actual = estado.progresivo.resultados[estado.progresivo.indice];
+    var siguiente = NIVELES_PROGRESIVO[estado.progresivo.indice + 1];
+
+    M.ui.mostrarIntermedio({
+      nivelSuperado: M.datos.obtenerNivel(estado.nivel).nombre,
+      puntajeNivel: actual.puntaje,
+      acumulado: acumuladoAnterior() + actual.puntaje,
+      siguiente: M.datos.obtenerNivel(siguiente).nombre,
+      segundos: restantes
+    });
+    estado.progresivo.intervalo = setInterval(function () {
+      restantes--;
+      M.ui.actualizarCuentaRegresiva(restantes);
+      if (restantes <= 0) avanzarNivel();
+    }, 1000);
+  }
+
+  function mostrarResultadoGeneral(errorGuardado) {
+    var resultados = estado.progresivo.resultados;
+    var total = { segundos: 0, movimientos: 0, errores: 0, puntaje: 0 };
+    var detalle = [];
+    var i, r;
+
+    for (i = 0; i < resultados.length; i++) {
+      r = resultados[i];
+      total.segundos += r.segundos;
+      total.movimientos += r.movimientos;
+      total.errores += r.errores;
+      total.puntaje += r.puntaje;
+      detalle.push([M.datos.obtenerNivel(r.nivel).nombre + ' (' + M.ui.formatearTiempo(r.segundos) + ')', '+' + r.puntaje]);
+    }
+
+    M.ui.mostrarVictoria({
+      titulo: '¡Completaste el modo progresivo!',
+      texto: 'Superaste los tres niveles. Este es tu resultado general.',
+      tituloDetalle: 'Puntaje por nivel',
+      jugador: estado.jugador,
+      nivel: 'Progresivo (Fácil, Medio y Difícil)',
+      segundos: total.segundos,
+      movimientos: total.movimientos,
+      errores: total.errores,
+      puntaje: total.puntaje,
+      detalle: detalle,
+      errorGuardado: errorGuardado
+    });
+  }
+
   function finalizarPartida() {
     var partida = estado.partida;
-    var guardado;
+    var guardado, errorGuardado;
 
     medirTiempo();
     detenerCronometro();
@@ -148,10 +238,32 @@ var Memotest = window.Memotest || {};
       tiempoSegundos: estado.segundos,
       puntos: calcularPuntaje()
     });
+    errorGuardado = guardado ? '' : 'Tu puntaje no se pudo guardar en el ranking de este navegador.';
+
+    if (estado.progresivo) {
+      estado.progresivo.resultados.push({
+        nivel: estado.nivel,
+        segundos: estado.segundos,
+        movimientos: estado.movimientos,
+        errores: calcularErrores(),
+        puntaje: calcularPuntaje()
+      });
+    }
 
     setTimeout(function () {
       if (partida !== estado.partida) return; // Ya empezó otra partida.
+      if (estado.progresivo) {
+        if (estado.progresivo.indice < NIVELES_PROGRESIVO.length - 1) {
+          mostrarIntermedio();
+        } else {
+          mostrarResultadoGeneral(errorGuardado);
+        }
+        return;
+      }
       M.ui.mostrarVictoria({
+        titulo: '¡Excelente Partida!',
+        texto: 'Has encontrado todas las parejas tecnológicas.',
+        tituloDetalle: 'Cómo se calculó el puntaje',
         jugador: estado.jugador,
         nivel: M.datos.obtenerNivel(estado.nivel).nombre,
         segundos: estado.segundos,
@@ -159,7 +271,7 @@ var Memotest = window.Memotest || {};
         errores: calcularErrores(),
         puntaje: calcularPuntaje(),
         detalle: detallePuntaje(),
-        errorGuardado: guardado ? '' : 'Tu puntaje no se pudo guardar en el ranking de este navegador.'
+        errorGuardado: errorGuardado
       });
     }, DEMORA_VICTORIA_MS);
   }
@@ -211,16 +323,16 @@ var Memotest = window.Memotest || {};
     }, DEMORA_ERROR_MS);
   }
 
-  function comenzarNuevoJuego(datos) {
-    var cartasUnicas = M.datos.obtenerCartas(datos.nivel);
+  function iniciarNivel(jugador, nivel) {
+    var cartasUnicas = M.datos.obtenerCartas(nivel);
     var tablero = M.ui.porId('tablero');
 
     detenerCronometro();
     clearTimeout(estado.temporizador);
 
     estado.partida++;
-    estado.jugador = datos.jugador;
-    estado.nivel = datos.nivel;
+    estado.jugador = jugador;
+    estado.nivel = nivel;
     estado.primeraCarta = null;
     estado.tableroBloqueado = false;
     estado.movimientos = 0;
@@ -235,15 +347,35 @@ var Memotest = window.Memotest || {};
     estado.segundos = 0;
     estado.juegoActivo = true;
 
-    tablero.className = 'tablero ' + datos.nivel;
+    tablero.className = 'tablero ' + nivel;
     M.ui.renderizarTablero(mezclarFisherYates(cartasUnicas.concat(cartasUnicas)), tablero, manejarClickCarta);
     refrescarHUD();
+  }
+
+  // datos.nivel es 'facil', 'medio', 'dificil' o 'progresivo'.
+  function comenzarNuevoJuego(datos) {
+    cancelarIntermedio();
+    if (datos.nivel === 'progresivo') {
+      estado.progresivo = { indice: 0, resultados: [], intervalo: null };
+      iniciarNivel(datos.jugador, NIVELES_PROGRESIVO[0]);
+    } else {
+      estado.progresivo = null;
+      iniciarNivel(datos.jugador, datos.nivel);
+    }
   }
 
   // Los scripts están al final del <body>: el DOM ya está construido.
   M.validaciones.inicializar(comenzarNuevoJuego);
   M.ui.porId('btn-reiniciar').addEventListener('click', function () {
     M.ui.porId('modal-victoria').close();
-    comenzarNuevoJuego({ jugador: estado.jugador, nivel: estado.nivel });
+    comenzarNuevoJuego({ jugador: estado.jugador, nivel: estado.progresivo ? 'progresivo' : estado.nivel });
+  });
+  M.ui.porId('btn-continuar').addEventListener('click', function () {
+    if (estado.progresivo && estado.progresivo.intervalo) avanzarNivel();
+  });
+  // Si el mensaje entre niveles se cierra antes de tiempo (por ejemplo con
+  // Escape), se pasa al nivel siguiente como con "Continuar ahora".
+  M.ui.porId('modal-nivel').addEventListener('close', function () {
+    if (estado.progresivo && estado.progresivo.intervalo) avanzarNivel();
   });
 })(Memotest);

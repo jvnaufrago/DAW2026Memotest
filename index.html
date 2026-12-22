@@ -44,6 +44,7 @@
             <option value="facil">Fácil (4 x 4 - 16 cartas)</option>
             <option value="medio" selected>Medio (5 x 4 - 20 cartas)</option>
             <option value="dificil">Difícil (6 x 6 - 36 cartas)</option>
+            <option value="progresivo">Progresivo (Fácil, Medio y Difícil seguidos)</option>
           </select>
           <span class="mensaje-error" aria-hidden="true"></span>
         </div>
@@ -56,6 +57,7 @@
 
     <aside class="panel-hud" aria-label="Estadísticas de la partida en curso">
       <div class="hud-item"><span class="etiqueta">Jugador:</span> <strong id="hud-jugador">--</strong></div>
+      <div class="hud-item"><span class="etiqueta">Nivel:</span> <strong id="hud-nivel">--</strong></div>
       <div class="hud-item"><span class="etiqueta">Movimientos:</span> <strong id="hud-movimientos">0</strong></div>
       <div class="hud-item"><span class="etiqueta">Errores:</span> <strong id="hud-errores">0</strong></div>
       <div class="hud-item" aria-live="polite"><span class="etiqueta">Pares:</span> <strong id="hud-pares">0 / 0</strong></div>
@@ -70,7 +72,7 @@
     <dialog id="modal-victoria" class="modal-dialog" aria-labelledby="titulo-victoria">
       <div class="modal-cuerpo">
         <h2 id="titulo-victoria">¡Excelente Partida!</h2>
-        <p>Has encontrado todas las parejas tecnológicas.</p>
+        <p id="texto-victoria">Has encontrado todas las parejas tecnológicas.</p>
         <ul class="resumen-resultados">
           <li><strong>Jugador:</strong> <span id="resumen-jugador">--</span></li>
           <li><strong>Nivel:</strong> <span id="resumen-nivel">--</span></li>
@@ -80,13 +82,28 @@
           <li><strong>Puntaje Final:</strong> <span id="resumen-puntaje">0</span></li>
         </ul>
         <details class="detalle-puntaje">
-          <summary>Cómo se calculó el puntaje</summary>
+          <summary id="titulo-detalle">Cómo se calculó el puntaje</summary>
           <ul id="detalle-puntaje"></ul>
         </details>
         <p class="mensaje-error" id="error-guardado" role="status"></p>
         <div class="modal-acciones">
           <button type="button" id="btn-reiniciar" class="boton-primario">Jugar Otra Vez</button>
           <button type="button" id="btn-ver-ranking" class="boton-secundario">Ver Ranking General</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="modal-nivel" class="modal-dialog" aria-labelledby="titulo-nivel">
+      <div class="modal-cuerpo">
+        <h2 id="titulo-nivel">¡Nivel superado!</h2>
+        <ul class="resumen-resultados">
+          <li><strong>Puntaje del nivel:</strong> <span id="nivel-puntaje">0</span></li>
+          <li><strong>Puntaje acumulado:</strong> <span id="nivel-acumulado">0</span></li>
+          <li><strong>Próximo nivel:</strong> <span id="nivel-siguiente">--</span></li>
+        </ul>
+        <p class="cuenta-regresiva">El próximo nivel empieza en <span id="nivel-cuenta">4</span> segundos.</p>
+        <div class="modal-acciones">
+          <button type="button" id="btn-continuar" class="boton-primario">Continuar ahora</button>
         </div>
       </div>
     </dialog>

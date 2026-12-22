@@ -104,6 +104,7 @@ var Memotest = window.Memotest || {};
     actualizarHUD: function (datos) {
       var valores = {
         'hud-jugador': datos.jugador,
+        'hud-nivel': datos.nivel,
         'hud-movimientos': String(datos.movimientos),
         'hud-errores': String(datos.errores),
         'hud-pares': datos.paresEncontrados + ' / ' + datos.totalPares,
@@ -136,7 +137,23 @@ var Memotest = window.Memotest || {};
       }
     },
 
+    mostrarIntermedio: function (datos) {
+      porId('titulo-nivel').textContent = '¡Nivel ' + datos.nivelSuperado + ' superado!';
+      porId('nivel-puntaje').textContent = String(datos.puntajeNivel);
+      porId('nivel-acumulado').textContent = String(datos.acumulado);
+      porId('nivel-siguiente').textContent = datos.siguiente;
+      porId('nivel-cuenta').textContent = String(datos.segundos);
+      porId('modal-nivel').showModal();
+    },
+
+    actualizarCuentaRegresiva: function (segundos) {
+      porId('nivel-cuenta').textContent = String(Math.max(0, segundos));
+    },
+
     mostrarVictoria: function (datos) {
+      porId('titulo-victoria').textContent = datos.titulo;
+      porId('texto-victoria').textContent = datos.texto;
+      porId('titulo-detalle').textContent = datos.tituloDetalle;
       porId('resumen-jugador').textContent = datos.jugador;
       porId('resumen-nivel').textContent = datos.nivel;
       porId('resumen-tiempo').textContent = formatearTiempo(datos.segundos);
