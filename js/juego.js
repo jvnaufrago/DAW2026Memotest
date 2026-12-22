@@ -39,15 +39,17 @@ var Memotest = window.Memotest || {};
     return resultado;
   }
 
-  function calcularPuntaje() {
-    var base = 1000 * M.datos.obtenerNivel(estado.nivel).multiplicador;
-    var penalizacion = (estado.movimientos * 15) + (estado.segundos * 2);
-    return Math.max(100, Math.round(base - penalizacion));
-  }
-
   // Cada movimiento es una pareja encontrada o un error.
   function calcularErrores() {
     return estado.movimientos - estado.paresEncontrados;
+  }
+
+  // Solo restan los pares que no coinciden: acertar no descuenta puntos.
+  function calcularPuntaje() {
+    var nivel = M.datos.obtenerNivel(estado.nivel);
+    var base = 1000 * nivel.multiplicador;
+    var penalizacion = (calcularErrores() * nivel.penalizacion) + (estado.segundos * 2);
+    return Math.max(100, Math.round(base - penalizacion));
   }
 
   function refrescarHUD() {

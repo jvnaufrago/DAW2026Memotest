@@ -44,7 +44,13 @@ Cada archivo JS agrega su parte al objeto global `Memotest` dentro de una funci�
 - **Turnos:** mientras se evalúa un par erróneo, el tablero se bloquea para que no pueda girarse una tercera carta.
 - **Estadísticas:** movimientos, errores (pares que no coinciden), parejas encontradas, tiempo y puntaje.
 - **Cronómetro:** arranca con la primera carta y mide contra el reloj del navegador, porque contar ticks de `setInterval` acumula atraso.
-- **Puntaje:** `1000 × multiplicador − 15 × movimientos − 2 × segundos`, con un mínimo de 100. El multiplicador es 1 en fácil, 1.5 en medio y 2 en difícil.
+- **Puntaje:** `1000 × multiplicador − penalización × errores − 2 × segundos`, con un mínimo de 100. Solo restan los pares que no coinciden: encontrar una pareja no descuenta.
+
+  | Nivel | Multiplicador | Penalización por error |
+  |---|---|---|
+  | Fácil | 1 | 10 |
+  | Medio | 1.5 | 25 |
+  | Difícil | 2 | 50 |
 - **Ranking:** se guarda en el `localStorage` del navegador, así que cada navegador tiene el suyo. Se ordena por puntaje y, a igual puntaje, por menor tiempo.
 - **Seguridad:** el texto se inserta con `textContent`, nunca como HTML. El nombre solo acepta letras, números y espacios.
 

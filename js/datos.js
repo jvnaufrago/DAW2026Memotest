@@ -26,9 +26,10 @@ var Memotest = window.Memotest || {};
   ];
 
   var NIVELES = {
-    facil: { nombre: 'Fácil', pares: 8, multiplicador: 1.0 },     // 4 x 4 = 16 cartas
-    medio: { nombre: 'Medio', pares: 10, multiplicador: 1.5 },    // 5 x 4 = 20 cartas
-    dificil: { nombre: 'Difícil', pares: 18, multiplicador: 2.0 } // 6 x 6 = 36 cartas
+    // penalizacion: puntos que se restan por cada par que no coincide.
+    facil: { nombre: 'Fácil', pares: 8, multiplicador: 1.0, penalizacion: 10 },     // 4 x 4 = 16 cartas
+    medio: { nombre: 'Medio', pares: 10, multiplicador: 1.5, penalizacion: 25 },    // 5 x 4 = 20 cartas
+    dificil: { nombre: 'Difícil', pares: 18, multiplicador: 2.0, penalizacion: 50 } // 6 x 6 = 36 cartas
   };
 
   M.datos = {
