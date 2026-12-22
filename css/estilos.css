@@ -74,6 +74,29 @@ body {
   font-weight: 600;
 }
 
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.boton-herramienta {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.boton-herramienta:hover {
+  border-color: var(--color-primario);
+  color: var(--color-primario);
+}
+
 :focus-visible {
   outline: 3px solid var(--color-primario);
   outline-offset: 2px;

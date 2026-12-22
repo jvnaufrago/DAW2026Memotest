@@ -123,6 +123,7 @@ var Memotest = window.Memotest || {};
 
     iniciarCronometro();
     M.ui.voltearCarta(elemento, carta);
+    M.sonidos.reproducir('voltear');
 
     if (!estado.primeraCarta) {
       estado.primeraCarta = { elemento: elemento, carta: carta };
@@ -138,10 +139,16 @@ var Memotest = window.Memotest || {};
       M.ui.marcarEncontrada(elemento, carta);
       estado.paresEncontrados++;
       refrescarHUD();
-      if (estado.paresEncontrados === estado.totalPares) finalizarPartida();
+      if (estado.paresEncontrados === estado.totalPares) {
+        M.sonidos.reproducir('victoria');
+        finalizarPartida();
+      } else {
+        M.sonidos.reproducir('acierto');
+      }
       return;
     }
 
+    M.sonidos.reproducir('error');
     refrescarHUD();
     estado.tableroBloqueado = true;
     M.ui.marcarError(primera.elemento);

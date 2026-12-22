@@ -6,6 +6,7 @@ var Memotest = window.Memotest || {};
 
   var CLAVE_NOMBRE = 'memotest_ultimo_jugador';
   var CLAVE_RANKING = 'memotest_ranking';
+  var CLAVE_SILENCIO = 'memotest_silencio';
 
   // localStorage puede no estar disponible (por ejemplo, con almacenamiento bloqueado).
   function leer(clave) {
@@ -55,6 +56,14 @@ var Memotest = window.Memotest || {};
 
     guardarUltimoJugador: function (nombre) {
       escribir(CLAVE_NOMBRE, nombre);
+    },
+
+    obtenerSilencio: function () {
+      return leer(CLAVE_SILENCIO) === 'si';
+    },
+
+    guardarSilencio: function (silenciado) {
+      escribir(CLAVE_SILENCIO, silenciado ? 'si' : 'no');
     },
 
     /* Agrega una partida al ranking. Devuelve false si no se pudo guardar. */

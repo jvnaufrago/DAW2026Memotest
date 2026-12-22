@@ -31,10 +31,12 @@ Abrir `index.html` con doble clic. Funciona en cualquier navegador actual (Chrom
 | `js/almacenamiento.js` | Ranking y último jugador en `localStorage` |
 | `js/validaciones.js` | Validación del nombre del jugador |
 | `js/ui.js` | Construcción y actualización del DOM |
+| `js/sonidos.js` | Efectos de sonido y botón para silenciar |
 | `js/juego.js` | Motor del juego |
 | `js/ranking.js` | Página de ranking |
 | `js/contacto.js` | Validación y envío del formulario de contacto |
 | `img/` | Ilustraciones SVG de las cartas y del dorso |
+| `sonidos/` | Efectos de sonido en WAV |
 
 Cada archivo JS agrega su parte al objeto global `Memotest` dentro de una función autoejecutable (IIFE), que es la forma de modularizar en ES5. Los scripts se cargan en orden al final del `<body>`.
 
@@ -51,6 +53,7 @@ Cada archivo JS agrega su parte al objeto global `Memotest` dentro de una funci�
   | Fácil | 1 | 10 |
   | Medio | 1.5 | 25 |
   | Difícil | 2 | 50 |
+- **Sonidos:** hay cuatro efectos: al dar vuelta una carta, al encontrar un par, al errar y al ganar. Se sintetizaron para este proyecto, así que no tienen derechos de terceros. El botón «Sonido» los silencia y la preferencia queda guardada en `localStorage`.
 - **Ranking:** se guarda en el `localStorage` del navegador, así que cada navegador tiene el suyo. Se ordena por puntaje y, a igual puntaje, por menor tiempo.
 - **Seguridad:** el texto se inserta con `textContent`, nunca como HTML. El nombre solo acepta letras, números y espacios.
 
